@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the embedded-Node native libraries for the Rajesh Agent APK.
+# Build the embedded-Node native libraries for the Shop Agent APK.
 #
 # Output (per ABI): ../app/src/main/jniLibs/<abi>/
 #   libnode.so        prebuilt nodejs-mobile Node 18.20.4 (stripped copy)

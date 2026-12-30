@@ -1,11 +1,11 @@
-# Rajesh Agent — Linux
+# Shop Agent — Linux
 
 CUPS printing for rajeshshop.in on Ubuntu/Debian.
 
 ```
-python3 rajesh_agent_linux.py            # status: printers, prices
-python3 rajesh_agent_linux.py print FILE.pdf
-python3 rajesh_agent_linux.py print --colour FILE.pdf
+python3 shop_agent_linux.py            # status: printers, prices
+python3 shop_agent_linux.py print FILE.pdf
+python3 shop_agent_linux.py print --colour FILE.pdf
 ```
 
 Needs: `sudo apt install cups` and the printer added in CUPS.

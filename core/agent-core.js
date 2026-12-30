@@ -1,4 +1,4 @@
-// Shared core for Rajesh Agent (Windows / Linux / Android).
+// Shared core for Shop Agent (Windows / Linux / Android).
 // One copy of the shop rules every platform must agree on.
 // Platform code (printer, tray, Android UI) stays in apps/<platform>/.
 'use strict';

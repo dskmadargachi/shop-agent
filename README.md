@@ -1,4 +1,4 @@
-# Rajesh Agent — rajeshshop.in
+# Shop Agent — rajeshshop.in
 
 One repo, one push, one release: **Windows + Linux + Android** Agent together.
 

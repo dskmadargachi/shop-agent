@@ -398,7 +398,7 @@ public class MainActivity extends Activity {
     TextView mark = tv("R", 20, Color.WHITE, true); mark.setGravity(Gravity.CENTER);
     FrameLayout.LayoutParams mp = new FrameLayout.LayoutParams(-1, -1);
     tile.addView(mark, mp);
-    tile.setContentDescription("rajeshshop.in Agent");
+    tile.setContentDescription("Shop Agent");
     r.addView(tile, new LinearLayout.LayoutParams(dp(40), dp(40)));
     LinearLayout hub = row();
     hub.setBackground(rounded(CARD, 999, BORDER, 1));

@@ -1,4 +1,4 @@
-import rajesh_agent_linux as agent
+import shop_agent_linux as agent
 
 assert agent.PRICES["a4_bw"] == 5
 assert agent.PRICES["a4_colour"] == 10
