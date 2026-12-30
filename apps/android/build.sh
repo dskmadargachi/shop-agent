@@ -46,7 +46,7 @@ if [ ! -f "$KS" ]; then
 fi
 : "${KEYSTORE_PASS:?Set KEYSTORE_PASS (GitHub Secret in CI)}"
 "$BT/apksigner" sign --ks "$KS" --ks-key-alias "${KEY_ALIAS:-therajeshagent}" \
-  --ks-pass "pass:$KEYSTORE_PASS" --key-pass "pass:${KEY_PASS:-$KEYSTORE_PASS}" \
+  --ks-pass "pass:$KEYSTORE_PASS" --key-pass "pass:$KEYSTORE_PASS" \
   --out shop-agent.apk "$OUT/aligned.apk"
 "$BT/apksigner" verify shop-agent.apk
 "$BT/aapt2" dump badging shop-agent.apk | head -3
