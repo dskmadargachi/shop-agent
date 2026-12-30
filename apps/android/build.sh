@@ -5,6 +5,7 @@
 # Local fallback: ./therajesh-agent.keystore with KEYSTORE_PASS env. The keystore itself
 # is NEVER committed to the public repo.
 set -euo pipefail
+trap 'echo "::error::Android build failed at line $LINENO: $BASH_COMMAND"' ERR
 cd "$(dirname "$0")"
 VERSION_NAME="$(tr -d ' \n' < version.txt)"
 VERSION_CODE="$(tr -d ' \n' < version-code.txt)"
