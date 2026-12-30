@@ -1,4 +1,4 @@
-name: Rajesh Agent - one push, three platforms
+name: Shop Agent - one push, three platforms
 # One push to main builds Windows + Linux + Android and publishes ONE release.
 on:
   push:
@@ -70,12 +70,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pack Linux agent (CUPS printing; config in ~/.config/rajesh-agent)
         run: |
-          mkdir -p pkg/rajesh-agent-linux
-          cp apps/linux/rajesh_agent_linux.py apps/linux/README.md pkg/rajesh-agent-linux/
-          cp core/agent-core.js pkg/rajesh-agent-linux/
-          tar -czf RajeshAgent-Linux.tar.gz -C pkg rajesh-agent-linux
+          mkdir -p pkg/shop-agent-linux
+          cp apps/linux/shop_agent_linux.py apps/linux/README.md pkg/shop-agent-linux/
+          cp core/agent-core.js pkg/shop-agent-linux/
+          tar -czf ShopAgent-Linux.tar.gz -C pkg shop-agent-linux
       - uses: actions/upload-artifact@v4
-        with: { name: linux, path: RajeshAgent-Linux.tar.gz }
+        with: { name: linux, path: ShopAgent-Linux.tar.gz }
 
   android:
     needs: test-core
@@ -109,9 +109,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
         run: bash build.sh
-      - run: cp therajesh-agent.apk RajeshAgent-Android.apk
+      - run: cp shop-agent.apk ShopAgent-Android.apk
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: apps/android/RajeshAgent-Android.apk }
+        with: { name: android, path: apps/android/ShopAgent-Android.apk }
 
   release:
     needs: [windows, linux, android]
@@ -124,7 +124,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           V="v$(tr -d ' \n' < VERSION)"
-          gh release create "$V" dist/windows/WindowsAgent.zip dist/linux/RajeshAgent-Linux.tar.gz dist/android/RajeshAgent-Android.apk \
-            --title "Rajesh Agent $V (Windows + Linux + Android)" \
+          gh release create "$V" dist/windows/WindowsAgent.zip dist/linux/ShopAgent-Linux.tar.gz dist/android/ShopAgent-Android.apk \
+            --title "Shop Agent $V (Windows + Linux + Android)" \
             --notes "One push, three platforms. Install over the old version; never uninstall; config/.wa-session stay untouched." \
-          || gh release upload "$V" dist/windows/WindowsAgent.zip dist/linux/RajeshAgent-Linux.tar.gz dist/android/RajeshAgent-Android.apk --clobber
+          || gh release upload "$V" dist/windows/WindowsAgent.zip dist/linux/ShopAgent-Linux.tar.gz dist/android/ShopAgent-Android.apk --clobber
