@@ -687,6 +687,7 @@ async function processBurstFile(msg) {
   const g = await lockClassify({ buf, name: fname, mime });
   g.part._seq = msg._seq || 0;
   g.part._msgId = (msg._key && msg._key.id) || '';
+  g.part._hdParentId = msg.hdParentId || '';   // HD dual upload: HD copy linked to its standard copy
   g.part._localPath = localPath;
   if (/^image\//.test(mime)) g.part.phash = phashOf(buf, mime);
   return { kind: g.status === 'locked' ? 'locked' : 'ok', part: g.part };
@@ -749,7 +750,23 @@ function flushBurst(chat, force, cutoffSeq) {
     if (!items.length) return;
     const { contact, number } = await waIdentity(b.firstMsg);
     const name = (contact && (contact.pushname || contact.name)) || '';
-    const ok = items.filter((i) => i.kind === 'ok').map((i) => i.part);
+    // HD dual upload: standard+HD copies of one photo (different msg ids,
+    // HD linked by _hdParentId) collapse to ONE file, larger (HD) kept, so
+    // one HD photo counts once. Normal/resent photos have no link: untouched.
+    const dedupeHd = (parts) => {
+      const keep = [], byKey = new Map();
+      for (const part of parts) {
+        const key = part._hdParentId || part._msgId || '';
+        if (key && byKey.has(key)) {
+          const i = byKey.get(key);
+          const bigger = (part.buf ? part.buf.length : 0) > (keep[i].buf ? keep[i].buf.length : 0) ? part : keep[i];
+          bigger._msgId = key; keep[i] = bigger;
+          log('♻️ HD photo: standard+HD copies merged into one (kept larger)');
+        } else { if (key) byKey.set(key, keep.length); if (part._hdParentId) part._msgId = key; keep.push(part); }
+      }
+      return keep;
+    };
+    const ok = dedupeHd(items.filter((i) => i.kind === 'ok').map((i) => i.part));
     const locked = items.filter((i) => i.kind === 'locked').map((i) => i.part);
     const failures = items.filter((i) => i.kind === 'failed').map((i) => i.name);
     const msgIds = items.map((i) => (i.msg._key && i.msg._key.id) || '').filter(Boolean);
